@@ -8,6 +8,24 @@
   --color-accent: #a55233;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Arial, sans-serif;
+
+  /* Cascade's own look, for its page at /cascade/: the editor's ink surfaces,
+     its re-tinted text scale, the coral accent and the Quicksand display face. */
+  --color-cx-950: #09090d;
+  --color-cx-900: #0d0d12;
+  --color-cx-800: #14141a;
+  --color-cx-700: #1b1b23;
+  --color-cx-600: #24242e;
+  --color-cx-50: #f7f7fa;
+  --color-cx-100: #ededf2;
+  --color-cx-200: #dcdce4;
+  --color-cx-300: #c0bfcc;
+  --color-cx-400: #9e9dad;
+  --color-cx-500: #83829a;
+  --color-cx-coral: #e86868;
+  --color-cx-coral-hover: #ee7676;
+  --font-cx-display: var(--font-quicksand), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
 }
 
 html {

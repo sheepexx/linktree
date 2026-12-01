@@ -29,6 +29,8 @@ export interface Project {
   status: ProjectStatus;
   liveUrl?: string;
   githubUrl?: string;
+  /** A page about the project on this site. */
+  pageUrl?: string;
 }
 
 export interface SocialLink {

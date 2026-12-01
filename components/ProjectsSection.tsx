@@ -16,6 +16,11 @@ export function ProjectsSection() {
             </p>
             <div className="mt-3 flex items-baseline gap-6 text-sm md:mt-0">
               <span className="text-muted">{project.status}</span>
+              {project.pageUrl && (
+                <a href={project.pageUrl} className="font-medium text-accent hover:underline">
+                  discover
+                </a>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}

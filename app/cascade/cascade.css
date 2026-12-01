@@ -1,0 +1,249 @@
+/* Cascade's page: the editor's own look rather than the archive's. The
+   tokens (--color-cx-*) live in globals.css so Tailwind can use them; the few
+   patterns below are what utilities cannot say well. */
+
+body:has(.cx-page) {
+  background-color: var(--color-cx-950);
+  color-scheme: dark;
+}
+
+.cx-page {
+  background-color: var(--color-cx-950);
+  color: var(--color-cx-300);
+  font-feature-settings: "cv11" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cx-page ::selection {
+  background-color: rgb(232 104 104 / 0.32);
+  color: var(--color-cx-50);
+}
+
+.cx-page :focus-visible {
+  outline: 2px solid rgb(232 104 104 / 0.75);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.cx-page [id] {
+  scroll-margin-top: 5rem;
+}
+
+.cx-display {
+  font-family: var(--font-cx-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-cx-50);
+  text-wrap: balance;
+}
+
+.cx-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-cx-400);
+  text-wrap: pretty;
+}
+
+/* Screenshots and clips sit in a quiet frame: a hairline and a deep shadow,
+   like the editor's floating layers. */
+.cx-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-cx-900);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 24px 64px -24px rgb(0 0 0 / 0.85),
+    0 2px 8px rgb(0 0 0 / 0.3);
+}
+.cx-frame img,
+.cx-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cx-caption {
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-cx-500);
+}
+
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 110ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 110ms cubic-bezier(0.2, 0, 0, 1),
+    transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+.cx-btn:active {
+  transform: scale(0.97);
+}
+.cx-btn-primary {
+  background: var(--color-cx-coral);
+  color: #fff;
+}
+.cx-btn-primary:hover {
+  background: var(--color-cx-coral-hover);
+}
+.cx-btn-ghost {
+  background: rgb(255 255 255 / 0.07);
+  color: var(--color-cx-100);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
+}
+.cx-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.11);
+}
+
+.cx-link {
+  color: var(--color-cx-200);
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.2);
+  text-underline-offset: 3px;
+  transition: color 110ms, text-decoration-color 110ms;
+}
+.cx-link:hover {
+  color: var(--color-cx-50);
+  text-decoration-color: var(--color-cx-coral);
+}
+
+.cx-rule {
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+/* A short list of specifics beside a feature: a hairline instead of bullets. */
+.cx-points > li {
+  padding: 0.7rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-cx-300);
+}
+.cx-points > li:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+
+kbd.cx-key {
+  display: inline-flex;
+  align-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  font: 600 0.75rem/1 ui-monospace, "SF Mono", Consolas, monospace;
+  color: var(--color-cx-100);
+  background: rgb(255 255 255 / 0.07);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 -2px 0 rgb(0 0 0 / 0.35);
+}
+
+/* The comparison table: the Cascade column carries the hit line on top. */
+.cx-compare {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.cx-compare th,
+.cx-compare td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+.cx-compare thead th {
+  font-weight: 600;
+  color: var(--color-cx-100);
+  border-bottom-color: rgb(255 255 255 / 0.12);
+  white-space: nowrap;
+}
+.cx-compare tbody th {
+  font-weight: 500;
+  color: var(--color-cx-200);
+}
+.cx-compare td {
+  color: var(--color-cx-400);
+}
+@media (max-width: 640px) {
+  .cx-compare th,
+  .cx-compare td {
+    padding: 0.75rem 0.6rem;
+  }
+}
+.cx-compare .cx-us {
+  background: rgb(255 255 255 / 0.025);
+  color: var(--color-cx-100);
+}
+.cx-compare thead .cx-us {
+  box-shadow: inset 0 2px 0 var(--color-cx-coral);
+}
+.cx-compare tbody th,
+.cx-compare thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-cx-950);
+  min-width: 11rem;
+}
+/* Each verdict leads with an icon that says it: a check, a partial mark or
+   a dash, so colour is never the only cue. */
+.cx-tone {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.cx-tone svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.1rem;
+}
+.cx-tone[data-tone="yes"] svg {
+  color: #7ee0b5;
+}
+.cx-tone[data-tone="partial"] svg {
+  color: #e8c268;
+}
+.cx-tone[data-tone="no"] {
+  color: var(--color-cx-500);
+}
+.cx-tone[data-tone="no"] svg {
+  color: #5e5d70;
+}
+
+/* Clips start as their poster and fade in once playing. */
+.cx-video,
+.cx-frame .cx-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+.cx-video[data-playing="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-btn,
+  .cx-video {
+    transition: none;
+  }
+  .cx-btn:active {
+    transform: none;
+  }
+}

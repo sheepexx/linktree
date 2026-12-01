@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: new URL("/cascade/", site.url).toString(),
+      lastModified: "2026-12-01",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: new URL("/commission/", site.url).toString(),
       changeFrequency: "monthly",
       priority: 0.8,

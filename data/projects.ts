@@ -10,6 +10,7 @@ export const projects: readonly Project[] = [
     description: "a browser-based osu!mania editor and map viewer.",
     status: "online",
     liveUrl: "https://cascade.sheepex.net/",
+    pageUrl: "/cascade/",
   },
   {
     id: "osu-mutual-finder",

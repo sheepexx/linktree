@@ -6,6 +6,7 @@ const navItems = [
   { label: "art / gfx", href: "#art" },
   { label: "osu!", href: "#osu" },
   { label: "projects", href: "#projects" },
+  { label: "cascade", href: "/cascade/" },
   { label: "links", href: "#links" },
   { label: "commissions", href: "/commission/" },
 ] as const;
